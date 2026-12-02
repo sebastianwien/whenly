@@ -19,6 +19,9 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     restart: unless-stopped
+    # Ohne Limit sieht die JVM den ganzen Server und nimmt bis zur Hälfte davon als Heap.
+    # Gemessen 02.12.2026: Heap belegt max 132 MB, RSS ~140 MB.
+    mem_limit: 512m
     depends_on:
       postgres:
         condition: service_healthy

@@ -16,5 +16,6 @@ USER whenly
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
   CMD wget -qO- http://localhost:8080/actuator/health | grep -q '"status":"UP"' || exit 1
-ENV JAVA_OPTS="-XX:+UseG1GC -XX:MaxRAMPercentage=75.0 -XX:-UseBASE64Intrinsics"
+# Heap = 50 % des Container-Limits (Prod: mem_limit 512m -> 256 MB Heap, Rest für Metaspace und Threads)
+ENV JAVA_OPTS="-XX:+UseG1GC -XX:MaxRAMPercentage=50.0 -XX:-UseBASE64Intrinsics"
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]
